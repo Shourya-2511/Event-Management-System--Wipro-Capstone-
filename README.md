@@ -50,7 +50,7 @@ EventManagementSystem/
 ├── docs/
 │   ├── architecture.md
 │   ├── api.md
-│   ├── azure-deployment.md
+│   ├── azure-deploy.md
 │   └── git-workflow.md
 └── .github/workflows/  ci.yml  cd.yml
 ```
@@ -148,7 +148,7 @@ All settings can be overridden with environment variables (`Section__Key`). **No
 
 ## Deployment
 
-See **[docs/azure-deployment.md](docs/azure-deployment.md)** for step-by-step Azure Portal + CLI instructions (resource group, Azure SQL free database, App Service F1, Static Web App, App Settings, GitHub secrets, Application Insights and `/health` verification).
+See **[docs/azure-deploy.md](docs/azure-deploy.md)** for step-by-step Azure Portal + CLI instructions (resource group, Azure SQL free database, App Service F1, Static Web App, App Settings, GitHub secrets, Application Insights and `/health` verification).
 
 ## More documentation
 

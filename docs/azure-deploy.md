@@ -10,7 +10,7 @@ Target architecture (all free):
 | Monitoring | App Service logs + Application Insights | Free allowance |
 
 > Commands below use **bash** (Azure Cloud Shell, macOS, Linux, WSL or Git Bash). In PowerShell replace `\` line continuations with `` ` `` and `VAR=value` with `$VAR="value"`.
-> Resource names must be globally unique – add your initials, e.g. `-rohan`.
+> Resource names must be globally unique – add your initials, e.g. `-shourya`.
 
 ---
 
@@ -21,7 +21,7 @@ az login
 az account show --output table          # confirm the right subscription
 
 # Variables – change the suffix to something unique
-SUFFIX=rohan01
+SUFFIX=shourya01
 RG=rg-xyz-events
 LOCATION=centralindia
 SQL_SERVER=sql-xyz-events-$SUFFIX
@@ -220,7 +220,7 @@ Merge to `main` → `cd.yml` builds, tests, deploys the API, smoke-tests `/healt
 az ad sp create-for-rbac --name gh-xyz-events --role contributor \
   --scopes /subscriptions/<sub-id>/resourceGroups/$RG --json-auth
 ```
-Add a federated credential for `repo:<user>/<repo>:ref:refs/heads/main`, store `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` as secrets, add `permissions: id-token: write` and an `azure/login@v2` step before `azure/webapps-deploy@v3` (without `publish-profile`).
+Add a federated credential for `repo:Shourya-2511/Event-Management-System--Wipro-Capstone-:ref:refs/heads/main`, store `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` as secrets, add `permissions: id-token: write` and an `azure/login@v2` step before `azure/webapps-deploy@v3` (without `publish-profile`).
 
 ---
 

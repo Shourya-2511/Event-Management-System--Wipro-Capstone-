@@ -19,7 +19,7 @@ cd EventManagementSystem
 git init -b main
 git add .gitignore .editorconfig README.md
 git commit -m "chore: initial repository setup"
-git remote add origin https://github.com/<your-user>/xyz-event-management.git
+git remote add origin https://github.com/Shourya-2511/Event-Management-System--Wipro-Capstone-.git
 git push -u origin main
 git checkout -b develop && git push -u origin develop
 ```
