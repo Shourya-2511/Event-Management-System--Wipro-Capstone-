@@ -1,0 +1,51 @@
+# ---------- .NET ----------
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+.vs/
+*.rsuser
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+publish/
+artifacts/
+
+# Local SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# ---------- Secrets / local config ----------
+appsettings.*.local.json
+appsettings.Local.json
+*.pfx
+*.publishsettings
+*.PublishSettings
+.env
+.env.local
+.env.*.local
+secrets.json
+
+# ---------- Node / React ----------
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- IDE / OS ----------
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Azure publish profiles downloaded for GitHub secrets
+publish-profile*.xml
