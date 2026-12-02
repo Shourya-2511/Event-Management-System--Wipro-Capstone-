@@ -139,4 +139,25 @@ public class EventTests
         Assert.Equal(EventStatus.Completed, published.Status);
         Assert.Throws<DomainException>(() => published.Cancel(Now));
     }
+
+    [Fact]
+    public void Update_PublishedEventMovingStartDateIntoPast_Throws()
+    {
+        var ev = PublishedEvent();
+
+        Assert.Throws<DomainException>(() => ev.Update(
+            ev.Title, ev.Description, ev.Category, Now.AddMinutes(-10), ev.EndDate, ev.Location, ev.Capacity, Now));
+    }
+
+    [Fact]
+    public void Update_PublishedEventAlreadyStarted_AllowsUpdatingLocationAndCapacity()
+    {
+        var ev = PublishedEvent(capacity: 10);
+        var duringEvent = ev.StartDate.AddMinutes(15);
+
+        ev.Update(ev.Title, "Updated room", ev.Category, ev.StartDate, ev.EndDate, "Hall B", 15, duringEvent);
+
+        Assert.Equal("Hall B", ev.Location);
+        Assert.Equal(15, ev.Capacity);
+    }
 }

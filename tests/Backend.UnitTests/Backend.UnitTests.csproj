@@ -23,6 +23,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Backend\EventManagement.Application\EventManagement.Application.csproj" />
     <ProjectReference Include="..\..\src\Backend\EventManagement.Domain\EventManagement.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Backend\EventManagement.Infrastructure\EventManagement.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
