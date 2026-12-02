@@ -51,10 +51,11 @@ public sealed class ReportService : IReportService
         var bookings = await _uow.Bookings.GetByEventAsync(eventId, ct);
         var users = await _users.GetSummariesAsync(bookings.Select(b => b.UserId).Distinct(), ct);
 
-        // Waitlist positions are derived from the FIFO order of WaitlistedAt.
+        // Waitlist positions are derived from the FIFO order of WaitlistedAt (Id breaks ties).
         var waitlistOrder = bookings
             .Where(b => b.Status == BookingStatus.Waitlisted)
             .OrderBy(b => b.WaitlistedAt)
+            .ThenBy(b => b.Id)
             .Select((b, index) => (b.Id, Position: index + 1))
             .ToDictionary(x => x.Id, x => x.Position);
 

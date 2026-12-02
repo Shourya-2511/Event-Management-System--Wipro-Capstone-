@@ -141,6 +141,7 @@ public sealed class BookingRepository : Repository<Booking>, IBookingRepository
         await Db.Bookings
             .Where(b => b.EventId == eventId && b.Status == BookingStatus.Waitlisted)
             .OrderBy(b => b.WaitlistedAt)
+            .ThenBy(b => b.Id)
             .Take(take)
             .ToListAsync(ct);
 
