@@ -197,21 +197,33 @@ public class Event : BaseEntity
             throw new DomainException($"Capacity must be between 1 and {MaxCapacity}.");
         }
 
-        if (endDate < startDate)
+        var normalizedStart = startDate.Kind == DateTimeKind.Local
+            ? startDate.ToUniversalTime()
+            : DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
+        var normalizedEnd = endDate.Kind == DateTimeKind.Local
+            ? endDate.ToUniversalTime()
+            : DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+
+        if (normalizedEnd < normalizedStart)
         {
             throw new DomainException("End date must be on or after the start date.");
         }
 
-        if (Status == EventStatus.Draft && startDate <= utcNow)
+        if (Status == EventStatus.Draft && normalizedStart <= utcNow)
         {
             throw new DomainException("Event start date must be in the future.");
+        }
+
+        if (Status == EventStatus.Published && normalizedStart != StartDate && normalizedStart <= utcNow)
+        {
+            throw new DomainException("Published event start date cannot be moved into the past.");
         }
 
         Title = title.Trim();
         Description = description?.Trim() ?? string.Empty;
         Category = category;
-        StartDate = DateTime.SpecifyKind(startDate, DateTimeKind.Utc);
-        EndDate = DateTime.SpecifyKind(endDate, DateTimeKind.Utc);
+        StartDate = normalizedStart;
+        EndDate = normalizedEnd;
         Location = location.Trim();
         Capacity = capacity;
     }
