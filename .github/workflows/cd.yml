@@ -89,7 +89,8 @@ jobs:
             if [ "$code" = "200" ]; then cat /tmp/health.json; exit 0; fi
             sleep 20   # F1 cold start + Azure SQL serverless resume can take a while
           done
-          echo "::warning::/health did not return 200 yet - check App Service logs"
+          echo "::error::/health did not return HTTP 200 after retries"
+          exit 1
 
   deploy-frontend:
     name: Build & deploy React app to Azure Static Web Apps

@@ -60,7 +60,7 @@ Business rules live on the entities (`Event.Publish`, `Event.TryReserveSeat`, `B
 ## 5. Authentication & authorization
 
 - ASP.NET Core Identity (`AddIdentityCore` + roles + EF stores) handles password hashing, lockout (5 attempts / 5 min) and password-reset tokens.
-- `JwtTokenService` issues HMAC-SHA256 tokens with `sub`, `email`, `name`, `NameIdentifier` and `Role` claims; lifetime from `Jwt:ExpiryMinutes`.
+- `JwtTokenService` issues HMAC-SHA256 tokens with `sub`, `email`, `name`, and `role` claims (`MapInboundClaims = false`, `RoleClaimType = "role"`); lifetime from `Jwt:ExpiryMinutes`.
 - **Endpoint level**: `[Authorize(Roles = ...)]` on controllers/actions.
 - **Resource level**: `AccessGuard` in the Application layer – organisers can only manage *their* events, participants only cancel *their* bookings, SuperAdmin manages everything.
 - Self-registration always creates a `Participant`; only the SuperAdmin can promote to `EventOrganiser`. The SuperAdmin account itself is seeded from configuration (`SeedAdmin__Email`, `SeedAdmin__Password`) and cannot be demoted or deactivated.
