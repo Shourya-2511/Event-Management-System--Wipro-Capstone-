@@ -13,9 +13,10 @@ public sealed class CurrentUserService : ICurrentUserService
     private ClaimsPrincipal? Principal => _accessor.HttpContext?.User;
 
     public string? UserId =>
-        Principal?.FindFirstValue(ClaimTypes.NameIdentifier) ?? Principal?.FindFirstValue("sub");
+        Principal?.FindFirstValue("sub") ?? Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
 
-    public string? Role => Principal?.FindFirstValue(ClaimTypes.Role);
+    public string? Role =>
+        Principal?.FindFirstValue("role") ?? Principal?.FindFirstValue(ClaimTypes.Role);
 
     public bool IsAuthenticated => Principal?.Identity?.IsAuthenticated == true;
 

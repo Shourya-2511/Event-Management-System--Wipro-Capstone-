@@ -1,4 +1,3 @@
-using System.Security.Claims;
 using System.Text;
 using EventManagement.Application.Common.Interfaces;
 using EventManagement.Infrastructure.Identity;
@@ -120,7 +119,7 @@ public static class DependencyInjection
                     ValidateLifetime = true,
                     ClockSkew = TimeSpan.FromMinutes(1),
                     NameClaimType = "name",
-                    RoleClaimType = ClaimTypes.Role
+                    RoleClaimType = "role"
                 };
             });
 
