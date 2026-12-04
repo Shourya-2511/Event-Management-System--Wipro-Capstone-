@@ -154,4 +154,6 @@ See **[docs/azure-deploy.md](docs/azure-deploy.md)** for step-by-step Azure Port
 
 - [Architecture notes](docs/architecture.md)
 - [API reference](docs/api.md)
+- [Azure deployment guide](docs/azure-deploy.md)
 - [Git workflow & phase plan](docs/git-workflow.md)
+- [Full A–Z project report (PDF)](docs/XYZ-Events-Project-Report.pdf)
